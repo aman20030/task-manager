@@ -1,0 +1,82 @@
+<div class="card mt-4">
+
+    <div class="card-header">
+
+        <h4>Task List</h4>
+
+    </div>
+
+    <div class="card-body">
+
+        <table class="table table-bordered">
+
+            <thead>
+
+            <tr>
+
+                <th>Task</th>
+                <th>Description</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Action</th>
+
+            </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr *ngFor="let task of tasks">
+
+                    <td>{{task.taskName}}</td>
+
+                    <td>{{task.description}}</td>
+
+                    <td>
+
+                        <span
+                        class="badge"
+                        [ngClass]="task.status=='Completed'
+                        ? 'bg-success'
+                        : 'bg-warning text-dark'">
+
+                            {{task.status}}
+
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        {{task.createdDate}}
+
+                    </td>
+
+                    <td>
+
+                       <button
+  class="btn btn-success btn-sm"
+  (click)="completeTask(task.id!)"
+  [disabled]="task.status === 'Completed'">
+  Complete
+</button>
+
+                        <button
+                        class="btn btn-danger btn-sm ms-2"
+                        (click)="deleteTask(task.id!)">
+
+                            Delete
+
+                        </button>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

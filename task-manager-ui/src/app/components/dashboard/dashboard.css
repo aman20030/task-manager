@@ -1,0 +1,15 @@
+.card{
+
+    border:none;
+
+    border-radius:10px;
+
+}
+
+.card h1{
+
+    font-size:40px;
+
+    font-weight:bold;
+
+}
