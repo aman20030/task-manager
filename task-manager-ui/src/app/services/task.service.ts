@@ -12,7 +12,7 @@ export class TaskService{
 
   private http=inject(HttpClient);
 
-  api="http://localhost:8081/tasks";
+  api = "https://task-manager-70id.onrender.com/tasks";
 
   getTasks():Observable<Task[]>{
     return this.http.get<Task[]>(this.api);
