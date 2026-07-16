@@ -9,7 +9,10 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/tasks")
-@CrossOrigin(origins = "http://localhost:4200")
+@CrossOrigin(origins = {
+        "http://localhost:4200",
+        "https://stellar-basbousa-7abba3.netlify.app"
+})
 public class TaskController {
 
     private final TaskService taskService;
